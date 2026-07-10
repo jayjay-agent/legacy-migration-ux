@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Agent Studio</title>
+    <link rel="stylesheet" href="/styles/base.css" />
+    <link rel="stylesheet" href="/styles/agents-list.css" />
+    <link rel="stylesheet" href="/styles/agent-config.css" />
+    <link rel="stylesheet" href="/styles/migration-dialog.css" />
+    <link rel="stylesheet" href="/styles/responsive.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <template id="agents-list-template">
+      <div class="dashboard-shell">
+        <aside class="product-rail" aria-label="Algolia products">
+          <div class="brand-mark" aria-label="Algolia">
+            <svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30">
+              <path
+                fill="currentColor"
+                d="M16 2.75A13.25 13.25 0 1 0 29.25 16 13.27 13.27 0 0 0 16 2.75Zm0 3a10.25 10.25 0 1 1-10.25 10.25A10.26 10.26 0 0 1 16 5.75Zm0 2.38a7.87 7.87 0 1 0 7.87 7.87A7.88 7.88 0 0 0 16 8.13Zm0 3a4.87 4.87 0 1 1-4.87 4.87A4.88 4.88 0 0 1 16 11.13Z"
+              />
+              <path fill="#fff" d="m16 16 9.58-8.28-7.78 10.1Z" />
+            </svg>
+          </div>
+          <nav class="rail-nav" aria-label="Primary">
+            <button class="rail-button" type="button" aria-label="Search" disabled>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.5-4.5m2.5-5A7.5 7.5 0 1 1 4 11.5a7.5 7.5 0 0 1 15 0Z" /></svg>
+            </button>
+            <button class="rail-button is-current" type="button" aria-label="Agent Studio" aria-current="page" disabled>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 10h8M8 14h5m7-2a8 8 0 1 1-3.2-6.4L20 4v8Z" /></svg>
+            </button>
+            <button class="rail-button" type="button" aria-label="Analytics" disabled>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 20v-7m7 7V4m7 16v-11" /></svg>
+            </button>
+          </nav>
+          <div class="rail-footer">
+            <div class="user-avatar" aria-hidden="true">JO</div>
+          </div>
+        </aside>
+
+        <aside class="section-sidebar" aria-label="Generative AI">
+          <div class="section-sidebar__app">
+            <span class="app-avatar" aria-hidden="true">S</span>
+            <span class="section-sidebar__app-copy">
+              <strong>Sandbox store</strong>
+              <span>Application</span>
+            </span>
+            <svg aria-hidden="true" class="chevron" viewBox="0 0 20 20"><path d="m6 8 4 4 4-4" /></svg>
+          </div>
+          <div class="section-sidebar__group">
+            <p class="section-sidebar__label">Generative AI</p>
+            <nav aria-label="Agent Studio">
+              <a class="sidebar-link is-current" href="/" aria-current="page">
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 5.5h12v9H8l-4 2v-11Z" /></svg>
+                Agent Studio
+              </a>
+              <button class="sidebar-link" type="button" disabled>
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 3.5h10v13H5zM8 7h4m-4 3h4" /></svg>
+                Usage
+              </button>
+            </nav>
+          </div>
+          <div class="section-sidebar__group section-sidebar__group--secondary">
+            <p class="section-sidebar__label">Resources</p>
+            <button class="sidebar-link" type="button" disabled>
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 4h12v12H4zM7 7h6m-6 3h6" /></svg>
+              Documentation
+            </button>
+          </div>
+        </aside>
+
+        <main class="dashboard-main">
+          <header class="dashboard-topbar">
+            <div class="breadcrumb" aria-label="Breadcrumb">
+              <span>Generative AI</span>
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" /></svg>
+              <span aria-current="page">Agent Studio</span>
+            </div>
+            <div class="dashboard-topbar__actions" aria-hidden="true">
+              <span class="status-dot"></span>
+              <span>Sandbox store</span>
+            </div>
+          </header>
+
+          <section class="page-content" aria-labelledby="agents-page-title">
+            <div class="page-heading">
+              <div>
+                <h1 id="agents-page-title">Agents</h1>
+                <p>Create and manage agents</p>
+              </div>
+            </div>
+
+            <div class="list-toolbar">
+              <label class="search-field" for="agent-search">
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m17 17-3.3-3.3m1.3-5.2A6.5 6.5 0 1 1 2 8.5a6.5 6.5 0 0 1 13 0Z" /></svg>
+                <span class="sr-only">Search agents</span>
+                <input
+                  id="agent-search"
+                  type="search"
+                  aria-label="Search by agent name or ID"
+                  placeholder="Search by agent name or ID"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </label>
+              <div class="list-toolbar__actions">
+                <button class="icon-button" type="button" aria-label="Reload agents" disabled>
+                  <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M16 7V3l-1.6 1.6A6.5 6.5 0 1 0 16 12" /></svg>
+                </button>
+                <button class="button button--primary" type="button" disabled>Create agent</button>
+              </div>
+            </div>
+
+            <div class="table-card">
+              <div class="table-scroll" tabindex="0" aria-label="Agents table">
+                <table class="agents-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Agent name</th>
+                      <th scope="col">Tools used</th>
+                      <th scope="col">Memory</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Last used</th>
+                      <th scope="col">Updated</th>
+                      <th scope="col"><span class="sr-only">Actions</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="agents-table-body"></tbody>
+                </table>
+              </div>
+              <div class="table-footer"><span>5 agents</span><span>1–5 of 5</span></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </template>
+
+    <template id="agent-config-template">
+      <section class="agent-screen" aria-labelledby="agent-name">
+        <header class="agent-header">
+          <div class="agent-header__main">
+            <div class="agent-header__identity">
+              <button id="back-to-agents" class="icon-button" type="button" aria-label="Back to agents">
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M16 10H4m5-5-5 5 5 5" /></svg>
+              </button>
+              <span class="agent-header__avatar" aria-hidden="true">S</span>
+              <div>
+                <h1 id="agent-name">Shop assistant</h1>
+                <p>Agent</p>
+              </div>
+            </div>
+            <div class="agent-header__actions">
+              <span class="save-status"><span aria-hidden="true"></span>All changes saved</span>
+              <button class="button button--neutral" type="button" disabled>Save changes</button>
+              <button class="button button--primary" type="button" disabled>Publish</button>
+            </div>
+          </div>
+          <nav class="tabs" aria-label="Agent sections">
+            <span class="tab is-current" aria-current="page">Configuration</span>
+            <button class="tab" type="button" disabled>Customization</button>
+            <button class="tab" type="button" disabled>Safety Controls</button>
+            <button class="tab" type="button" disabled>Conversations</button>
+          </nav>
+        </header>
+
+        <div class="agent-workspace">
+          <main class="configuration-pane" aria-label="Agent configuration">
+            <form class="configuration-form">
+              <section class="form-section" aria-labelledby="agent-prompt-heading">
+                <div class="section-heading">
+                  <div>
+                    <h2 id="agent-prompt-heading">Agent prompt</h2>
+                    <p>Define your agent’s role, tone, and goals. Guide how it answers using the provided context.</p>
+                  </div>
+                  <button class="help-button" type="button" aria-label="Learn more about agent prompts" disabled>?</button>
+                </div>
+                <textarea
+                  class="prompt-field"
+                  rows="5"
+                  disabled
+                  aria-label="Agent prompt"
+                >You are a friendly commerce guide. Help customers compare products, find relevant items, and answer questions using the store catalog.</textarea>
+              </section>
+
+              <section class="form-section tools-section" aria-labelledby="tools-heading">
+                <div class="section-heading section-heading--inline">
+                  <div>
+                    <h2 id="tools-heading">Tools</h2>
+                    <p>Add extra capabilities to the assistant.</p>
+                  </div>
+                  <button class="button button--subtle button--with-icon" type="button" disabled>
+                    <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" /></svg>
+                    Add tools
+                  </button>
+                </div>
+
+                <div id="migration-alert" class="alert alert--orange" role="status">
+                  <div class="alert__icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20"><path d="M10 3 2.8 16h14.4L10 3Zm0 4.3v4.1m0 2.4v.1" /></svg>
+                  </div>
+                  <div class="alert__body">
+                    <strong>Upgrade this agent to the new Algolia Search tool</strong>
+                    <p>Upgrade this agent first, test it, and roll back if your integration breaks.</p>
+                  </div>
+                  <button id="upgrade-agent" class="button button--primary alert__action" type="button">Upgrade agent</button>
+                </div>
+
+                <ul class="tool-list" aria-label="Configured tools">
+                  <li class="tool-card">
+                    <div class="tool-card__content">
+                      <span class="tool-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="m20.5 20.5-4.4-4.4m2.1-5.2a7.3 7.3 0 1 1-14.6 0 7.3 7.3 0 0 1 14.6 0Z" /><path d="m10.9 10.9 7-6" /></svg>
+                      </span>
+                      <div class="tool-card__copy">
+                        <div class="tool-card__title">
+                          <strong>Algolia Search</strong>
+                          <span id="migration-badge" class="badge badge--orange">Legacy search</span>
+                        </div>
+                        <p>1 index selected</p>
+                        <p id="tool-supporting-copy" class="tool-card__supporting" hidden>
+                          AI Search Settings are available when you edit this tool.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="tool-card__actions">
+                      <button
+                        id="tool-actions"
+                        class="icon-button"
+                        type="button"
+                        aria-label="Algolia Search actions"
+                        aria-expanded="false"
+                      >
+                        <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="4" r="1.2" /><circle cx="10" cy="10" r="1.2" /><circle cx="10" cy="16" r="1.2" /></svg>
+                      </button>
+                      <div id="tool-actions-popover" class="menu-popover" hidden>
+                        <button id="rollback-action" type="button">Use legacy search tool</button>
+                        <div class="menu-separator"></div>
+                        <button type="button" disabled>Edit configuration</button>
+                        <button type="button" disabled>Delete</button>
+                      </div>
+                    </div>
+                  </li>
+                </ul>
+              </section>
+
+              <section class="form-section model-section" aria-labelledby="model-heading">
+                <div class="section-heading section-heading--inline">
+                  <div>
+                    <h2 id="model-heading">Model</h2>
+                    <p>Choose the model that powers this agent.</p>
+                  </div>
+                  <span class="badge badge--grey">GPT-4.1 mini</span>
+                </div>
+              </section>
+            </form>
+          </main>
+
+          <aside class="preview-pane" aria-labelledby="preview-heading">
+            <div class="preview-toolbar">
+              <div>
+                <h2 id="preview-heading">Preview</h2>
+                <p>Test your agent before publishing.</p>
+              </div>
+            </div>
+            <div class="preview-stage">
+              <div class="chat-preview">
+                <div class="chat-preview__header">
+                  <span class="agent-header__avatar" aria-hidden="true">S</span>
+                  <div><strong>Shop assistant</strong><span>Online</span></div>
+                  <button class="icon-button" type="button" aria-label="More preview options" disabled>
+                    <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="4" cy="10" r="1" /><circle cx="10" cy="10" r="1" /><circle cx="16" cy="10" r="1" /></svg>
+                  </button>
+                </div>
+                <div class="chat-preview__body">
+                  <div class="preview-welcome-icon" aria-hidden="true">
+                    <svg viewBox="0 0 28 28"><path d="M5 6.5h18v13H11l-6 3v-16Z" /><path d="M9.5 11h9m-9 4h6" /></svg>
+                  </div>
+                  <h3>How can I help?</h3>
+                  <p>Ask a question to preview how this agent will use your configuration.</p>
+                  <div class="suggestion-chips" aria-hidden="true">
+                    <span>Find a product</span><span>Compare options</span>
+                  </div>
+                </div>
+                <div class="chat-composer">
+                  <span>Ask the agent a question…</span>
+                  <button type="button" aria-label="Send message" disabled>
+                    <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 10 12-6-4 12-2-4-6-2Z" /></svg>
+                  </button>
+                </div>
+                <p class="chat-disclaimer">AI responses may be inaccurate.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <dialog
+          id="migration-dialog"
+          class="migration-dialog"
+          aria-labelledby="migration-dialog-title"
+          aria-describedby="migration-dialog-description"
+        >
+          <form method="dialog" class="dialog-layout">
+            <header class="dialog-header">
+              <h2 id="migration-dialog-title"></h2>
+              <button class="dialog-close" value="cancel" type="submit" aria-label="Close dialog">
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15" /></svg>
+              </button>
+            </header>
+            <div class="dialog-body">
+              <p id="migration-dialog-description"></p>
+              <div id="migration-benefits" class="dialog-benefits">
+                <h3>What improves</h3>
+                <ul></ul>
+              </div>
+              <div class="alert alert--orange dialog-warning" role="alert">
+                <div class="alert__icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20"><path d="M10 3 2.8 16h14.4L10 3Zm0 4.3v4.1m0 2.4v.1" /></svg>
+                </div>
+                <div class="alert__body">
+                  <strong id="migration-warning-title"></strong>
+                  <p id="migration-warning-copy"></p>
+                </div>
+              </div>
+            </div>
+            <footer class="dialog-footer">
+              <button id="migration-cancel" class="button button--neutral" value="cancel" type="submit">Cancel</button>
+              <button id="migration-confirm" class="button button--primary" value="confirm" type="submit"></button>
+            </footer>
+          </form>
+        </dialog>
+      </section>
+    </template>
+
+    <noscript>
+      <p class="no-script">This research prototype requires JavaScript to run.</p>
+    </noscript>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

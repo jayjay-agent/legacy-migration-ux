@@ -1,0 +1,14 @@
+{
+  "name": "agent-studio-legacy-migration-ux",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static Variant A research prototype for the Agent Studio search-tool migration journey.",
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1"
+  }
+}
